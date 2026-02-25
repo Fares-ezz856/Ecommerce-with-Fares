@@ -28,7 +28,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        $categories=Category::all();
+        $categories=Category::paginate(5);
         $products=Product::all();
        return view('category',compact('categories','products'));
     }
@@ -45,7 +45,7 @@ class CategoryController extends Controller
     $validated = $request->validate([
         'name' => 'required|string',
         'description' => 'required|string',
-        'image' => 'required|image|mimes:jpg,jpeg,png,gif|max:2068'
+        'image' => 'required|image|mimes:jpg,jpeg,png,gif,jfif|max:2068'
     ]);
 
     $category = new Category();
@@ -64,6 +64,14 @@ class CategoryController extends Controller
     return redirect('/')->with('success', 'تم إضافة القسم بنجاح');
 }
 
+public function update($categoryid,Request $request){
+      $validated = $request->validate([
+        'name' => 'required|string',
+        'description' => 'required|string',
+        'image' => 'required|image|mimes:jpg,jpeg,png,gif|max:2068'
+    ]);
+
+}
 public function delete($categoryid){
 $category=Category::find($categoryid);
 $category->delete();

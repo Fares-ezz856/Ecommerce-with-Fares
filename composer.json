@@ -7,14 +7,17 @@
     "require": {
         "php": "^8.1",
         "barryvdh/laravel-dompdf": "^3.1",
+        "consoletvs/charts": "^6.8",
         "guzzlehttp/guzzle": "^7.9",
         "intervention/image": "*",
         "laravel/framework": "^10.10",
         "laravel/sanctum": "^3.3",
+        "laravel/socialite": "^5.24",
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.5",
         "milon/barcode": "^11.0",
         "simplesoftwareio/simple-qrcode": "^4.2",
+        "spatie/laravel-permission": "^6.24",
         "srmklive/paypal": "^3.0"
     },
     "require-dev": {
@@ -69,4 +72,6 @@
     },
     "minimum-stability": "stable",
     "prefer-stable": true
+
+
 }

@@ -1,10 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+/* Dark mode toggle */
+html.dark body {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+html.dark .top-header-area,
+html.dark .footer-area,
+html.dark .copyright {
+    background-color: #1f1f1f !important;
+    color: #ffffff !important;
+}
+
+html.dark a {
+    color: #ffffff !important;
+}
+
+html.dark .btn-light {
+    background-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+html.dark .btn-primary {
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: #ffffff !important;
+}
+</style>
 
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 	<meta name="description" content="Responsive Bootstrap4 Shop Template, Created by Imran Hossain from https://imransdesign.com/">
 
 	<!-- title -->
@@ -12,6 +43,8 @@
 
 	<!-- favicon -->
 	<link rel="shortcut icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
+
+
 	<!-- google font -->
 	<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
@@ -45,99 +78,7 @@
     <!--PreLoader Ends-->
 
 	<!-- header -->
-	<div class="top-header-area" id="sticker">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-12 col-sm-12 text-center">
-					<div class="main-menu-wrap">
-						<!-- logo -->
-						<div class="site-logo">
-							<a href="index.html">
-								<img src="{{ asset('assets/img/logo.png') }}" alt="logo">
-							</a>
-						</div>
-						<!-- logo -->
-
-						<!-- menu start -->
-						<nav class="main-menu" dir="rtl">
-							<ul>
-                                <li style="color: white;">{{ auth()->user()->name }}</li>
-
-
-								<li ><a href="/">الرئيسية</a>
-                                    @if (Auth::user()&&Auth::user()->role=='admin')
-                                        <li ><a href="/admin/index">لوحة التحكم</a>
-                                    @endif
-
-								</li>
-								<li><a href="/product">المنتجات</a></li>
-                                <li><a href="/ajax-offers/offers">العروض</a></li>
-                                <li><a href="/category">الأقسام</a></li>
-                                @if (Auth::user()&&Auth::user()->role=='admin')
-                                <li><a href="/add_product">اضافة منتج</a></li>
-                                <li><a href="/ajax-offers/insert">اضافة عرض</a></li>
-                                <li><a href="/add_category">اضافة قسم</a></li>
-                                @endif
-
-                                <li><a href="/review">اراء العملاء</a></li>
-
-
-
-									<ul class="sub-menu">
-										<li><a href="news.html">News</a></li>
-										<li><a href="single-news.html">Single News</a></li>
-									</ul>
-								</li>
-								<li><a href="contact.html">تواصل معنا</a></li>
-                                {{-- <li><a>{{ Auth::user()->name }}</a></li> --}}
-
-
-                                @guest
-                                @if (Route::has('login'))
-                                    <li>
-                                        <a href="{{ route('login') }}">{{ __('تسجيل الدخول') }}</a>
-                                    </li>
-                                @endif
-
-                                @if (Route::has('register'))
-                                    <li>
-                                        <a href="{{ route('register') }}">{{ __('انشاء حساب') }}</a>
-                                    </li>
-                                @endif
-                            @else
-                                <li>
-
-
-                                    <div >
-                                        <a href="{{ route('logout') }}"
-                                           onclick="event.preventDefault();
-                                                         document.getElementById('logout-form').submit();">
-                                            {{ __('تسجيل الخروج') }}
-                                        </a>
-
-                                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                            @csrf
-                                        </form>
-                                    </div>
-                                </li>
-                            @endguest
-
-								<li>
-									<div class="header-icons">
-										<a class="shopping-cart" href="{{ route('cart') }}"><i class="fas fa-shopping-cart"></i></a>
-										<a class="mobile-hide search-bar-icon" href="#"><i class="fas fa-search"></i></a>
-									</div>
-								</li>
-							</ul>
-						</nav>
-						<a class="mobile-show search-bar-icon" href="#"><i class="fas fa-search"></i></a>
-						<div class="mobile-menu"></div>
-						<!-- menu end -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+	@include('layouts.header')
 	<!-- end header -->
 
 	<!-- search area -->
@@ -175,7 +116,10 @@
 								<h1>أحدث صيحات الموضة</h1>
 								<div class="hero-btns">
 									<a href="shop.html" class="boxed-btn">سجل معنا</a>
-									<a href="contact.html" class="bordered-btn">تواصل معنا</a>
+                                      <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-800 rounded">
+    Toggle Dark/Light
+    </button>
+									<a href="{{ route('show.contact') }}" class="bordered-btn">تواصل معنا</a>
 								</div>
 							</div>
 						</div>
@@ -243,62 +187,12 @@
         </select>
     </form>
 
-
-
-
-
-
-
-
 @yield('content')
+    <br>
+<br>
 
+ @include('layouts.footer')
 
-
-
-    <div class="footer-area">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-3 col-md-6">
-					<div class="footer-box about-widget">
-						<h2 class="widget-title">About us</h2>
-						<p>Ut enim ad minim veniam perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae.</p>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="footer-box get-in-touch">
-						<h2 class="widget-title">Get in Touch</h2>
-						<ul>
-							<li>34/8, East Hukupara, Gifirtok, Sadan.</li>
-							<li>support@fruitkha.com</li>
-							<li>+00 111 222 3333</li>
-						</ul>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="footer-box pages">
-						<h2 class="widget-title">Pages</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="about.html">About</a></li>
-							<li><a href="services.html">Shop</a></li>
-							<li><a href="news.html">News</a></li>
-							<li><a href="contact.html">Contact</a></li>
-						</ul>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="footer-box subscribe">
-						<h2 class="widget-title">Subscribe</h2>
-						<p>Subscribe to our mailing list to get the latest updates.</p>
-						<form action="index.html">
-							<input type="email" placeholder="Email">
-							<button type="submit"><i class="fas fa-paper-plane"></i></button>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
 	<!-- end footer -->
 
 	<!-- copyright -->
@@ -312,11 +206,10 @@
 				<div class="col-lg-6 text-right col-md-12">
 					<div class="social-icons">
 						<ul>
-							<li><a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-							<li><a href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
-							<li><a href="#" target="_blank"><i class="fab fa-instagram"></i></a></li>
-							<li><a href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-							<li><a href="#" target="_blank"><i class="fab fa-dribbble"></i></a></li>
+							<li><a href="https://www.facebook.com/?locale=ar_AR" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+							<li><a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+							<li><a href="https://www.youtube.com/?app=desktop&hl=ar&gl=EG" target="_blank"><i class="fab fa-youtube"></i></a></li>
+
 						</ul>
 					</div>
 				</div>
@@ -345,6 +238,42 @@
 	<script src="{{ asset('assets/js/sticker.js') }}"></script>
 	<!-- main js -->
 	<script src="{{ asset('assets/js/main.js') }}"></script>
+
+
+   <script>
+const toggleButton = document.getElementById('theme-toggle');
+const html = document.documentElement;
+
+// اقرأ الوضع من localStorage أو من DB لو مسجل دخول
+let theme = localStorage.getItem('theme') || '{{ auth()->user()->theme ?? "light" }}';
+
+if(theme === 'dark'){
+    html.classList.add('dark');
+    toggleButton.textContent = '🌞';
+} else {
+    toggleButton.textContent = '🌙';
+}
+
+toggleButton.addEventListener('click', () => {
+    html.classList.toggle('dark');
+
+    let newTheme = html.classList.contains('dark') ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+
+    toggleButton.textContent = newTheme === 'dark' ? '🌞' : '🌙';
+
+    @auth
+    fetch('/update-theme', {
+        method: 'POST',
+        headers: {
+            'Content-Type':'application/json',
+            'X-CSRF-TOKEN':'{{ csrf_token() }}'
+        },
+        body: JSON.stringify({theme: newTheme})
+    });
+    @endauth
+});
+</script>
 
 </body>
 </html>

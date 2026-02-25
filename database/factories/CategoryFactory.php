@@ -18,7 +18,7 @@ class CategoryFactory extends Factory
     {
         return [
             'name'=>fake()->name(),
-            'description'=>fake()->text(),
+            'description'=>fake()->sentence(1),
             'imagepath'=>fake()->image()
         ];
     }

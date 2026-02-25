@@ -30,7 +30,7 @@ class ReviewController extends Controller
 
     public function ShowReviews(){
         $reviews=Review::all();
-        // return view('reviews.showreviews',compact('reviews'));
-        return redirect('/');
+        return view('reviews.showreviews',compact('reviews'));
+        
     }
 }

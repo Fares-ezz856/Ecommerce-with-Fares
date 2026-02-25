@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Dashboard</title>
+     <title>Admin | Users</title>
 
     <!-- Custom fonts for this template-->
     <link href="{{ asset('adminassets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
@@ -70,6 +70,22 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         {{-- <h6 class="collapse-header">Custom Components:</h6> --}}
                         <a class="collapse-item" href="{{ route('admin.getusers') }}">users</a>
+                        {{-- <a class="collapse-item" href="cards.html">Cards</a> --}}
+                    </div>
+                </div>
+            </li>
+
+                        <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                    aria-expanded="true" aria-controls="collapseTwo">
+                   <i class="fas fa-user-circle"></i>
+
+                    <span>Comments</span>
+                </a>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        {{-- <h6 class="collapse-header">Custom Components:</h6> --}}
+                        <a class="collapse-item" href="{{ route('admin.getcomments') }}">comments</a>
                         {{-- <a class="collapse-item" href="cards.html">Cards</a> --}}
                     </div>
                 </div>
@@ -360,7 +376,12 @@
 
                 </nav>
                 <!-- End of Topbar -->
-
+@if(session()->has('success'))
+<h3>{{ session()->get('success') }}</h3>
+@endif
+@if(session()->has('update'))
+<h3>{{ session()->get('update') }}</h3>
+@endif
                 <!-- Begin Page Content -->
                 <table class="table">
   <thead>
@@ -369,6 +390,7 @@
       <th scope="col">Name</th>
       <th scope="col">Email</th>
       <th scope="col">Role</th>
+      <th scope="col">Permissions</th>
       <th scope="col">Actions</th>
     </tr>
   </thead>
@@ -381,6 +403,20 @@
       <td>{{ $user->name }}</td>
       <td>{{ $user->email }}</td>
       <td>{{ $user->role }}</td>
+      <td>
+    @foreach($user->getPermissionNames() as $permission)
+        <span class="badge badge-danger p-2 mb-1">
+            {{ $permission }}
+            <form action="{{ route('admin.permissions.revoke', [$user->id, $permission]) }}" method="POST" style="display:inline">
+                @csrf
+                
+                <button type="submit" style="border:none; background:none; color:white; cursor:pointer">
+                    <i class="fas fa-times-circle ml-1"></i>
+                </button>
+            </form>
+        </span>
+    @endforeach
+</td>
       <td>
         <a href="{{ route('admin.updateuser',$user->id) }}" class="btn btn-sm btn-primary">Edit</a>
 

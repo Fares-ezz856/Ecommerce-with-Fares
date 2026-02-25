@@ -24,13 +24,14 @@
                     </div>
                     <h3>{{ $category->name }}</h3>
                     <p>{{ $category->description }}</p>
-                    
+
                        <p class="mt-3">
                     <a href="/delete_category/{{$category->id}}" class="btn btn-danger"><i class="fas fa-trash "></i>حذف</a>
                     </p>
                 </div>
             </div>
             @endforeach
+            {{ $categories->links() }}
         </div>
 
     </div>

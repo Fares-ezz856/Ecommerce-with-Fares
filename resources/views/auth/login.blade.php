@@ -1,4 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.master')
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <form action="{{ route('changelanguage') }}" method="post">
     @csrf
@@ -64,6 +66,14 @@
                                     {{ __('string.login') }}
 
                                 </button>
+
+                                <a  class="btn btn-primary" href="{{ url('auth/google')}}"><i class="fa-brands fa-google"></i>
+                                       Login with Google
+                                </a>
+
+                                    <a  class="btn btn-primary" href="{{ url('auth/github')}}"><i class="fa-brands fa-github"></i>
+                                       Login with Github
+                                </a>
 
                                 @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">

@@ -56,6 +56,7 @@ $products->quantity=$request->quantity;
 $products->category_id=$request->category_id;
 $products->save();
 
+
 return redirect('/');
 
     }

@@ -168,7 +168,9 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+        App\Providers\SettingProvider::class,
         Srmklive\PayPal\Providers\PayPalServiceProvider::class
+
     ])->toArray(),
 
     /*

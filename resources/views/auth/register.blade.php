@@ -1,5 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.master')
 
+@section('title')
+<title>تسجيل الدخول</title>
+@endsection
 @section('content')
 <div class="container">
     <div class="row justify-content-center">

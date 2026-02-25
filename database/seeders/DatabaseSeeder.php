@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,8 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-    Category::insert([
-'name'=>'الكترونيات'
+//     Category::insert([
+// 'name'=>'الكترونيات'
+//     ]);
+    $this->call([
+        // SettingSeeder::class,
+        // UserSeeder::class,
+        // CategorySeeder::class,
+        // ProductSeeder::class
+        Permission::create(['name'=>'edit users']),
+        Permission::create(['name'=>'delete users'])
     ]);
 
     }

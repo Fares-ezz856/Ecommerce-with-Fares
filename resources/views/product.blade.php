@@ -45,9 +45,12 @@
                     <p class="product-quantity">الكمية: {{ $product->quantity }}</p>
 
                     <span style="display: inline">
-                        <a href="/addproducttocart/{{ $product->id }}" class="cart-btn">
+                        {{-- @if (Auth::check() && Auth::user()->role=='user') --}}
+                              <a href="/addproducttocart/{{ $product->id }}" class="cart-btn">
                             <i class="fas fa-shopping-cart"></i> اضافة الى السلة
                         </a>
+                        {{-- @endif --}}
+
 
                         {{-- صلاحيات الأدمن والبائع --}}
                         @if (Auth::check() && (Auth::user()->role == 'admin' || Auth::user()->role == 'salesman'))
